@@ -1,0 +1,28 @@
+{
+  "name": "studio-architect-3d",
+  "version": "1.0.0",
+  "description": "Data-driven Three.js 3D room & lighting planner for creators — drop room photos in photos/, let your AI agent update room.config.json, and preview 9:16 & 16:9 shots live.",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "threejs",
+    "studio-lighting",
+    "3d-room-planner",
+    "creator-tools",
+    "youtube-studio",
+    "ai-agents",
+    "vite"
+  ],
+  "scripts": {
+    "dev": "vite --port 4178 --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --port 4178 --host 127.0.0.1"
+  },
+  "dependencies": {
+    "three": "^0.176.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

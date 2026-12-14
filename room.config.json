@@ -1,0 +1,754 @@
+{
+  "$schema": "./room.schema.json",
+  "meta": {
+    "title": "Studio Architect 3D",
+    "subtitle": "10' × 12' Sample Bedroom Studio",
+    "cameraName": "Phone Camera",
+    "planSubtitle": "Start with $0 fixes today, then ~$94 for Phase 1. Covers 9:16 vertical and 16:9 wide with zero teardown."
+  },
+  "room": {
+    "widthIn": 120,
+    "lengthIn": 144,
+    "heightIn": 96,
+    "colors": {
+      "wall": "#e2d5c1",
+      "floor": "#b8b0a6",
+      "ceiling": "#f2f1ed",
+      "trim": "#f4f3ef",
+      "curtain": "#18191e"
+    },
+    "ceilingLight": {
+      "enabled": true,
+      "x": 60,
+      "z": 72
+    },
+    "windows": [
+      {
+        "id": "w1",
+        "label": "End Window Curtain",
+        "wall": "north",
+        "centerIn": 40,
+        "widthIn": 36,
+        "heightIn": 54,
+        "sillIn": 28,
+        "openStyle": "blinds"
+      },
+      {
+        "id": "w2",
+        "label": "Desk Window Curtain",
+        "wall": "west",
+        "centerIn": 54,
+        "widthIn": 36,
+        "heightIn": 54,
+        "sillIn": 28,
+        "openStyle": "curtains_open"
+      }
+    ],
+    "door": {
+      "wall": "south",
+      "centerIn": 82,
+      "widthIn": 34,
+      "heightIn": 81,
+      "open": true
+    }
+  },
+  "avatar": {
+    "visible": true,
+    "glasses": true,
+    "shirtColor": "#3f434a",
+    "skinColor": "#c99672",
+    "hairColor": "#2b2522",
+    "standingPos": {
+      "x": 76,
+      "z": 74,
+      "rotDeg": -28
+    }
+  },
+  "items": [
+    {
+      "id": "main_desk",
+      "name": "Main Wood Desk",
+      "label": "Wood Desk",
+      "showLabel": true,
+      "category": "furniture",
+      "kind": "wood_desk",
+      "x": 30,
+      "y": 0,
+      "z": 54,
+      "rotDeg": 0,
+      "w": 28,
+      "d": 58,
+      "h": 30,
+      "visible": true,
+      "tip": "Oak studio desk (58\" × 28\"). Keep the south end clear as an always-ready close-up B-roll zone."
+    },
+    {
+      "id": "exec_chair",
+      "name": "Studio Desk Chair",
+      "label": "Desk Chair",
+      "showLabel": true,
+      "category": "furniture",
+      "kind": "exec_chair",
+      "x": 60,
+      "y": 0,
+      "z": 54,
+      "rotDeg": -90,
+      "w": 26,
+      "d": 26,
+      "h": 46,
+      "visible": true,
+      "tip": "Gives ~5 ft of clean background separation from the back wall so your subject pops off the backdrop."
+    },
+    {
+      "id": "corner_desk",
+      "name": "Corner L-Desk (Workstation)",
+      "label": "Corner Desk",
+      "showLabel": false,
+      "category": "furniture",
+      "kind": "l_desk",
+      "x": 26,
+      "y": 0,
+      "z": 118,
+      "rotDeg": 0,
+      "w": 44,
+      "d": 44,
+      "h": 29,
+      "visible": true,
+      "tip": "Keeps your secondary PC tower and storage tucked cleanly in the back corner, out of camera frame."
+    },
+    {
+      "id": "bookshelf",
+      "name": "5-Tier Industrial Bookshelf",
+      "label": "Bookshelf",
+      "showLabel": true,
+      "category": "furniture",
+      "kind": "bookshelf",
+      "x": 112,
+      "y": 0,
+      "z": 54,
+      "rotDeg": -90,
+      "w": 28,
+      "d": 13,
+      "h": 62,
+      "visible": true,
+      "tip": "Hero background anchor. Shift off-center into the left third so your shoulders never block it in 9:16 vertical shots."
+    },
+    {
+      "id": "side_chair",
+      "name": "Spare Wood Side Chair",
+      "label": "Side Chair",
+      "showLabel": false,
+      "category": "furniture",
+      "kind": "side_chair",
+      "x": 104,
+      "y": 0,
+      "z": 102,
+      "rotDeg": -90,
+      "w": 18,
+      "d": 18,
+      "h": 33,
+      "visible": true,
+      "tip": "Extra bedroom chair visible in the starter room. Cleared out in upgraded stages to make space for the accent zone."
+    },
+    {
+      "id": "monitor_main",
+      "name": "Main Monitor (Teleprompter)",
+      "label": "Main Monitor",
+      "showLabel": false,
+      "category": "desk_item",
+      "kind": "monitor_main",
+      "screenLabel": "Teleprompter",
+      "x": 24,
+      "y": 30,
+      "z": 40,
+      "rotDeg": 90,
+      "w": 22,
+      "d": 7,
+      "h": 18,
+      "visible": true,
+      "tip": "Lower screen brightness to 25% with Dark Mode enabled to prevent rectangular screen reflections in glasses."
+    },
+    {
+      "id": "monitor_secondary",
+      "name": "Secondary Monitor",
+      "label": "Side Monitor",
+      "showLabel": false,
+      "category": "desk_item",
+      "kind": "monitor_secondary",
+      "screenLabel": "Studio Notes",
+      "x": 26,
+      "y": 30,
+      "z": 64,
+      "rotDeg": 112,
+      "w": 21,
+      "d": 7,
+      "h": 18,
+      "visible": true,
+      "tip": "Angled side monitor. Drag along the desk, rotate, or click Remove to test a cleaner single-display layout."
+    },
+    {
+      "id": "laptop",
+      "name": "Studio Laptop",
+      "label": "Laptop",
+      "showLabel": false,
+      "category": "desk_item",
+      "kind": "laptop",
+      "screenLabel": "Studio App",
+      "x": 35,
+      "y": 30,
+      "z": 48,
+      "rotDeg": 84,
+      "w": 12,
+      "d": 9,
+      "h": 9,
+      "visible": true,
+      "tip": "Drag anywhere on the desk or rotate to test screen-demo and close-up angles."
+    },
+    {
+      "id": "boom_mic",
+      "name": "Boom Mic Arm",
+      "label": "Boom Mic",
+      "showLabel": false,
+      "category": "desk_item",
+      "kind": "boom_mic",
+      "x": 35,
+      "y": 30,
+      "z": 30,
+      "rotDeg": 90,
+      "w": 8,
+      "d": 14,
+      "h": 12,
+      "visible": true,
+      "tip": "Clamped to the north rim of the desk. Position 6–8 inches from your mouth just below the lower frame edge."
+    },
+    {
+      "id": "side_table",
+      "name": "New · Compact Side Table",
+      "label": "New · Side Table",
+      "showLabel": false,
+      "isNew": true,
+      "category": "furniture",
+      "kind": "side_table",
+      "x": 110,
+      "y": 0,
+      "z": 80,
+      "rotDeg": -90,
+      "w": 16,
+      "d": 16,
+      "h": 24,
+      "visible": false,
+      "tip": "Holds the warm 2700K frosted orb lamp cleanly inside the right third of a 9:16 vertical frame."
+    },
+    {
+      "id": "wall_frames",
+      "name": "New · Framed Wall Prints",
+      "label": "New · Wall Frames",
+      "showLabel": true,
+      "isNew": true,
+      "category": "decor",
+      "kind": "wall_frames",
+      "artStyle": "geometric",
+      "x": 118.6,
+      "y": 44,
+      "z": 86,
+      "rotDeg": -90,
+      "w": 36,
+      "d": 1.5,
+      "h": 24,
+      "visible": false,
+      "tip": "Phase 1 (~$14 for 2 matte-black frames): Adds clean visual balance to the blank right wall."
+    },
+    {
+      "id": "acoustic_panels",
+      "name": "New · Walnut Wood-Slat Panels",
+      "label": "New · Wood Wall",
+      "showLabel": true,
+      "isNew": true,
+      "category": "decor",
+      "kind": "wood_slats",
+      "x": 118.8,
+      "y": 8,
+      "z": 84,
+      "rotDeg": -90,
+      "w": 42,
+      "d": 1.8,
+      "h": 82,
+      "visible": false,
+      "tip": "Phase 2 upgrade: Warm walnut slats over matte black felt add architectural depth and soften room echo."
+    },
+    {
+      "id": "studio_plant",
+      "name": "New · Tall Corner Plant",
+      "label": "New · Plant",
+      "showLabel": false,
+      "isNew": true,
+      "category": "decor",
+      "kind": "plant",
+      "x": 106,
+      "y": 0,
+      "z": 108,
+      "rotDeg": 0,
+      "w": 18,
+      "d": 18,
+      "h": 44,
+      "visible": false,
+      "tip": "Phase 1 (~$18): Adds natural organic greenery on the right side of 16:9 wide shots."
+    },
+    {
+      "id": "desk_mat",
+      "name": "New · Dark Matte Desk Mat",
+      "label": "New · Desk Mat",
+      "showLabel": false,
+      "isNew": true,
+      "category": "decor",
+      "kind": "desk_mat",
+      "x": 30,
+      "y": 30.2,
+      "z": 72,
+      "rotDeg": 0,
+      "w": 22,
+      "d": 18,
+      "h": 0.3,
+      "visible": false,
+      "tip": "Creates a dedicated low-glare surface for overhead and close-up desk B-roll."
+    },
+    {
+      "id": "softbox_key",
+      "name": "Main Softbox #1",
+      "label": "Main Softbox",
+      "showLabel": true,
+      "category": "light",
+      "kind": "softbox",
+      "x": 15,
+      "y": 66,
+      "z": 16,
+      "rotDeg": 50,
+      "w": 20,
+      "d": 14,
+      "h": 28,
+      "visible": true,
+      "mountStyle": "stand",
+      "light": {
+        "on": true,
+        "intensity": 105,
+        "kelvin": 5200,
+        "spread": 58,
+        "tiltDeg": -24,
+        "shadows": true
+      },
+      "tip": "Raise high (bottom edge above eye level), 45°–55° off-axis, tilted 35°–40° down so reflections miss eyeglass lenses."
+    },
+    {
+      "id": "softbox_fill",
+      "name": "Side Softbox #2",
+      "label": "Side Softbox",
+      "showLabel": false,
+      "category": "light",
+      "kind": "softbox",
+      "x": 14,
+      "y": 66,
+      "z": 88,
+      "rotDeg": 130,
+      "w": 20,
+      "d": 14,
+      "h": 28,
+      "visible": true,
+      "mountStyle": "stand",
+      "light": {
+        "on": true,
+        "intensity": 95,
+        "kelvin": 5500,
+        "spread": 64,
+        "tiltDeg": -22,
+        "shadows": false
+      },
+      "tip": "Keep OFF if you wear glasses (eliminates the second glare rectangle and creates natural face shaping)."
+    },
+    {
+      "id": "led_panel",
+      "name": "Small LED Panel",
+      "label": "Small LED",
+      "showLabel": false,
+      "category": "light",
+      "kind": "led_panel",
+      "x": 52,
+      "y": 42,
+      "z": 92,
+      "rotDeg": 165,
+      "w": 9,
+      "d": 2,
+      "h": 6,
+      "visible": true,
+      "mountStyle": "stand",
+      "light": {
+        "on": false,
+        "intensity": 50,
+        "kelvin": 3200,
+        "spread": 68,
+        "tiltDeg": -10,
+        "shadows": false
+      },
+      "tip": "Repurpose behind your bookshelf aimed up the wall as a free $0 warm accent light."
+    },
+    {
+      "id": "led_wand",
+      "name": "New · RGB LED Light Wand",
+      "label": "New · Blue Wand",
+      "showLabel": true,
+      "isNew": true,
+      "category": "light",
+      "kind": "led_wand",
+      "x": 115,
+      "y": 26,
+      "z": 42,
+      "rotDeg": 130,
+      "w": 3,
+      "d": 3,
+      "h": 24,
+      "visible": false,
+      "light": {
+        "on": true,
+        "intensity": 105,
+        "kelvin": 7800,
+        "customHex": "#3b82f6",
+        "spread": 76,
+        "tiltDeg": 18,
+        "shadows": false
+      },
+      "tip": "Phase 1 (~$22): Tucked behind the offset bookshelf at ~35% deep slate-blue so warm skin tones pop off the wall."
+    },
+    {
+      "id": "shelf_lamp",
+      "name": "New · Warm Orb Table Lamp",
+      "label": "New · Warm Lamp",
+      "showLabel": true,
+      "isNew": true,
+      "category": "light",
+      "kind": "practical_lamp",
+      "x": 110,
+      "y": 28,
+      "z": 80,
+      "rotDeg": 0,
+      "w": 8,
+      "d": 8,
+      "h": 9,
+      "visible": false,
+      "light": {
+        "on": true,
+        "intensity": 88,
+        "kelvin": 2650,
+        "spread": 85,
+        "tiltDeg": 0,
+        "shadows": false
+      },
+      "tip": "Phase 1 (~$18): Frosted 2700K orb lamp on the right side table creating classic cool-vs-warm color contrast."
+    },
+    {
+      "id": "macro_lamp",
+      "name": "New · Desk Macro Lamp",
+      "label": "New · Macro Lamp",
+      "showLabel": false,
+      "isNew": true,
+      "category": "light",
+      "kind": "macro_lamp",
+      "x": 16,
+      "y": 44,
+      "z": 74,
+      "rotDeg": 100,
+      "w": 6,
+      "d": 14,
+      "h": 16,
+      "visible": false,
+      "light": {
+        "on": false,
+        "intensity": 110,
+        "kelvin": 2700,
+        "spread": 46,
+        "tiltDeg": -50,
+        "shadows": true
+      },
+      "tip": "Clamps onto the south desk edge for 1-switch golden close-up desk shots."
+    },
+    {
+      "id": "wall_uplight",
+      "name": "New · Floor Wall Uplight",
+      "label": "New · Wall Light",
+      "showLabel": false,
+      "isNew": true,
+      "category": "light",
+      "kind": "uplight",
+      "x": 114,
+      "y": 3,
+      "z": 122,
+      "rotDeg": 90,
+      "w": 5,
+      "d": 5,
+      "h": 6,
+      "visible": false,
+      "light": {
+        "on": true,
+        "intensity": 70,
+        "kelvin": 2700,
+        "spread": 64,
+        "tiltDeg": 68,
+        "shadows": false
+      },
+      "tip": "Optional floor accent can angled up the wall to soften deep corner shadows."
+    },
+    {
+      "id": "camera_main",
+      "name": "Main Studio Camera",
+      "label": "Camera",
+      "showLabel": true,
+      "category": "camera",
+      "kind": "camera",
+      "x": 28,
+      "y": 47,
+      "z": 54,
+      "rotDeg": 90,
+      "w": 4,
+      "d": 4,
+      "h": 47,
+      "visible": true,
+      "mountStyle": "auto",
+      "camPitchDeg": -2,
+      "tip": "Uses a compact desk tripod when resting over the desk and automatically switches to a tall floor stand on open floor."
+    }
+  ],
+  "stages": [
+    {
+      "id": "current",
+      "label": "1. Now",
+      "caption": "<strong>Sample room today</strong> · Click 2. Free ($0) to see what improves with zero gear bought",
+      "env": {
+        "ceilingOn": true,
+        "curtainsClosed": {
+          "w1": false,
+          "w2": false
+        }
+      },
+      "overrides": {}
+    },
+    {
+      "id": "phase1_free",
+      "label": "2. Free ($0)",
+      "caption": "<strong>$0 Fixes</strong> · Ceiling off, high glasses-safe softbox, bookshelf shifted off-center",
+      "env": {
+        "ceilingOn": false,
+        "curtainsClosed": {
+          "w1": true,
+          "w2": false
+        }
+      },
+      "overrides": {
+        "side_chair": { "visible": false },
+        "bookshelf": { "x": 112, "z": 26 },
+        "softbox_key": {
+          "x": 32,
+          "y": 70,
+          "z": 14,
+          "rotDeg": 36,
+          "light": { "on": true, "intensity": 120, "kelvin": 5200, "spread": 52, "tiltDeg": -38 }
+        },
+        "softbox_fill": {
+          "light": { "on": false }
+        },
+        "led_panel": {
+          "x": 110,
+          "y": 20,
+          "z": 46,
+          "rotDeg": 120,
+          "light": { "on": true, "intensity": 90, "kelvin": 2800, "spread": 70, "tiltDeg": 50 }
+        }
+      }
+    },
+    {
+      "id": "phase1_100",
+      "label": "3. Under $100",
+      "caption": "<strong>3-Light $94 Setup</strong> · Offset shelf + blue wand (left) · warm orb lamp + frames (right)",
+      "env": {
+        "ceilingOn": false,
+        "curtainsClosed": {
+          "w1": true,
+          "w2": true
+        }
+      },
+      "overrides": {
+        "side_chair": { "visible": false },
+        "bookshelf": { "x": 112, "z": 26 },
+        "softbox_key": {
+          "x": 32,
+          "y": 70,
+          "z": 14,
+          "rotDeg": 36,
+          "light": { "on": true, "intensity": 124, "kelvin": 5200, "spread": 50, "tiltDeg": -38 }
+        },
+        "softbox_fill": { "visible": false, "light": { "on": false } },
+        "led_panel": { "visible": false, "light": { "on": false } },
+        "led_wand": {
+          "visible": true,
+          "x": 115,
+          "y": 26,
+          "z": 42,
+          "rotDeg": 130,
+          "light": { "on": true, "intensity": 105, "customHex": "#3b82f6" }
+        },
+        "side_table": { "visible": true, "x": 110, "z": 80 },
+        "shelf_lamp": {
+          "visible": true,
+          "x": 110,
+          "y": 28,
+          "z": 80,
+          "light": { "on": true, "intensity": 88, "kelvin": 2650 }
+        },
+        "wall_frames": { "visible": true, "x": 118.6, "y": 44, "z": 86 },
+        "studio_plant": { "visible": true, "x": 106, "z": 108 }
+      }
+    },
+    {
+      "id": "phase2_pro",
+      "label": "4. Dream",
+      "caption": "<strong>Dream Setup</strong> · Adds walnut wood-slat accent wall, desk mat &amp; macro lamp",
+      "env": {
+        "ceilingOn": false,
+        "curtainsClosed": {
+          "w1": true,
+          "w2": true
+        }
+      },
+      "overrides": {
+        "side_chair": { "visible": false },
+        "bookshelf": { "x": 112, "z": 26 },
+        "softbox_key": {
+          "mountStyle": "clamp",
+          "x": 18,
+          "y": 68,
+          "z": 24,
+          "rotDeg": 50,
+          "light": { "on": true, "intensity": 124, "kelvin": 5200, "spread": 50, "tiltDeg": -38 }
+        },
+        "softbox_fill": { "visible": false, "light": { "on": false } },
+        "led_panel": { "visible": false, "light": { "on": false } },
+        "led_wand": {
+          "visible": true,
+          "x": 115,
+          "y": 26,
+          "z": 42,
+          "rotDeg": 130,
+          "light": { "on": true, "intensity": 105, "customHex": "#3b82f6" }
+        },
+        "side_table": { "visible": true, "x": 110, "z": 80 },
+        "shelf_lamp": {
+          "visible": true,
+          "x": 110,
+          "y": 28,
+          "z": 80,
+          "light": { "on": true, "intensity": 88, "kelvin": 2650 }
+        },
+        "wall_frames": { "visible": false },
+        "acoustic_panels": { "visible": true, "x": 118.8, "y": 8, "z": 84 },
+        "studio_plant": { "visible": true, "x": 106, "z": 108 },
+        "desk_mat": { "visible": true, "x": 30, "z": 72 },
+        "macro_lamp": { "visible": true, "x": 16, "y": 44, "z": 74, "light": { "on": false } }
+      }
+    }
+  ],
+  "formats": [
+    {
+      "id": "vertical_short",
+      "name": "Talking at Desk",
+      "tag": "9:16",
+      "desc": "Main vertical Shorts, Reels & TikTok talking-head framing.",
+      "aspect": "9:16",
+      "lensMm": 24,
+      "camPos": { "x": 28, "y": 47, "z": 54 },
+      "camTarget": { "x": 60, "y": 46, "z": 54 },
+      "mannequinMode": "seated",
+      "recommendedScene": "talking_head"
+    },
+    {
+      "id": "youtube_wide",
+      "name": "YouTube Video",
+      "tag": "16:9",
+      "desc": "Wide horizontal shot for long-form YouTube videos.",
+      "aspect": "16:9",
+      "lensMm": 24,
+      "camPos": { "x": 27, "y": 47, "z": 56 },
+      "camTarget": { "x": 62, "y": 45, "z": 56 },
+      "mannequinMode": "seated",
+      "recommendedScene": "talking_head"
+    },
+    {
+      "id": "standing_talk",
+      "name": "Standing & Talking",
+      "tag": "9:16",
+      "desc": "Step beside the desk in front of a tall magnetic floor stand.",
+      "aspect": "9:16",
+      "lensMm": 24,
+      "camPos": { "x": 58, "y": 60, "z": 110 },
+      "camTarget": { "x": 76, "y": 58, "z": 74 },
+      "mannequinMode": "standing",
+      "recommendedScene": "talking_head"
+    },
+    {
+      "id": "warm_macro",
+      "name": "Close-Up Desk Shots",
+      "tag": "Macro",
+      "desc": "Warm cozy desk glow on a phone, gadget, or laptop.",
+      "aspect": "9:16",
+      "lensMm": 48,
+      "camPos": { "x": 52, "y": 45, "z": 84 },
+      "camTarget": { "x": 28, "y": 31, "z": 72 },
+      "mannequinMode": "seated",
+      "recommendedScene": "warm_macro"
+    },
+    {
+      "id": "screen_demo",
+      "name": "Pointing at Screen",
+      "tag": "Detail",
+      "desc": "Quick close-up framing onto your laptop or main monitor.",
+      "aspect": "9:16",
+      "lensMm": 35,
+      "camPos": { "x": 54, "y": 46, "z": 68 },
+      "camTarget": { "x": 26, "y": 39, "z": 48 },
+      "mannequinMode": "seated",
+      "recommendedScene": "talking_head"
+    }
+  ],
+  "plan": [
+    {
+      "title": "Step 1 · $0 Fixes (Do Today)",
+      "budget": "$0 · 20 Minutes",
+      "highlight": false,
+      "items": [
+        "<strong>Turn Ceiling Light OFF &amp; Close Window Curtain:</strong> Stops harsh flat wash across the back wall.",
+        "<strong>Raise Key Softbox High &amp; Wide (45°–55° Off-Axis, 38° Down):</strong> Directs reflections downward so there is zero white glare in glasses.",
+        "<strong>Turn Second Softbox OFF:</strong> Removes the second glare square and creates natural contrast across your face.",
+        "<strong>Shift Bookshelf Off-Center:</strong> Moves the shelf into the left third of 9:16 vertical framing so your shoulders stop blocking it.",
+        "<strong>Rear Camera + 4K 30fps + HDR OFF + Lock White Balance:</strong> Consistently sharper exposure and stable skin tones."
+      ]
+    },
+    {
+      "title": "Phase 1 · Under-$100 3-Light Upgrade",
+      "budget": "~$94 Total · Maximum Background Pop",
+      "highlight": true,
+      "items": [
+        "<strong>Blackout Curtain + Tension Rod (~$22):</strong> Blocks shifting outdoor daylight behind your desk.",
+        "<strong>RGB LED Light Wand (~$22):</strong> Tucked behind the offset bookshelf at ~35% deep slate-blue so warm skin tones pop off the wall.",
+        "<strong>Warm 2700K Frosted Orb Lamp (~$18):</strong> Placed on the right side table for classic cool-vs-warm color contrast.",
+        "<strong>Tall Potted Corner Plant (~$18):</strong> Adds clean greenery and depth on the right side of wide shots.",
+        "<strong>2 Matte-Black Picture Frames (~$14):</strong> Balances the blank wall over the warm accent table."
+      ]
+    },
+    {
+      "title": "Phase 2 · Zero-Teardown Pro (Optional)",
+      "budget": "~$150 to $240 Gradually",
+      "highlight": false,
+      "items": [
+        "<strong>Desk Clamp Pole for Key Light (~$25):</strong> Frees floor tripod footprint around tight corners.",
+        "<strong>Warm Clamp Desk Lamp (~$22) + Smart Plugs (~$15):</strong> 1-tap switch between Talking Head and Warm Desk Macro modes.",
+        "<strong>Walnut Acoustic Wood-Slat Panels (~$90–$120):</strong> Permanent architectural backdrop texture plus cleaner room audio."
+      ]
+    }
+  ]
+}

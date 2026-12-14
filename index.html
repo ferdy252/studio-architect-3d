@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio Architect 3D</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121216'/%3E%3Crect x='14' y='16' width='36' height='32' rx='8' fill='none' stroke='%23fafafa' stroke-width='4'/%3E%3Ccircle cx='25' cy='32' r='6' fill='%233b82f6'/%3E%3Ccircle cx='40' cy='32' r='6' fill='%23f5b449'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="viewport-root">
+      <!-- Full-Bleed Edge-to-Edge 3D Room Canvas -->
+      <div id="canvas-3d-wrap" class="canvas-3d-wrap"></div>
+
+      <!-- Subtle 3D Floating Labels -->
+      <div class="labels-layer" id="labels-layer" aria-hidden="true"></div>
+
+      <!-- Top Floating Header Overlay -->
+      <header class="hud-top">
+        <!-- Top-Left: View Switcher -->
+        <div class="glass-group" role="group" aria-label="Room view">
+          <button type="button" class="seg-btn active" id="btn-view-3d">3D</button>
+          <button type="button" class="seg-btn" id="btn-view-walk">Walk 360°</button>
+          <button type="button" class="seg-btn" id="btn-view-top">Map</button>
+          <button type="button" class="seg-btn" id="btn-view-camera">Camera</button>
+        </div>
+
+        <!-- Top-Center: Dynamic Stage Progression + Plain-English Status Line -->
+        <div class="stage-dock">
+          <nav class="glass-group stage-nav" id="stage-nav" aria-label="Choose room stage"></nav>
+          <p class="stage-caption" id="stage-caption"></p>
+        </div>
+
+        <!-- Top-Right: Before/After, Plan, Copy Config, Add -->
+        <div class="top-right-actions">
+          <button type="button" class="pill-white" id="btn-open-mockups">Before &amp; After</button>
+          <button type="button" class="pill-glass" id="btn-open-plan">Plan</button>
+          <button type="button" class="pill-glass" id="btn-copy-config" title="Copy updated room.config.json to clipboard">Copy Config</button>
+          <button type="button" class="pill-glass" id="btn-add-item">+ Add</button>
+        </div>
+      </header>
+
+      <!-- Floating Left Studio Remote -->
+      <aside class="studio-remote" aria-label="Camera and light controls">
+        <div class="remote-block">
+          <span class="remote-label">Shot</span>
+          <div class="shot-stack" id="format-list"></div>
+        </div>
+
+        <div class="remote-divider"></div>
+
+        <div class="remote-block">
+          <span class="remote-label">Switches</span>
+          <label class="ios-row" id="row-ceiling-on">
+            <span>Ceiling Light</span>
+            <input type="checkbox" class="ios-toggle" id="env-ceiling-on" />
+          </label>
+          <label class="ios-row" id="row-curtains-all">
+            <span>Blackout Curtains</span>
+            <input type="checkbox" class="ios-toggle" id="env-curtains-all" />
+          </label>
+          <label class="ios-row">
+            <span>Main Softbox</span>
+            <input type="checkbox" class="ios-toggle" id="quick-key-on" />
+          </label>
+          <label class="ios-row">
+            <span>Side Softbox</span>
+            <input type="checkbox" class="ios-toggle" id="quick-fill-on" />
+          </label>
+          <label class="ios-row">
+            <span>Accent Lights</span>
+            <input type="checkbox" class="ios-toggle" id="quick-warm-on" />
+          </label>
+          <label class="ios-row">
+            <span>Desk Macro Lamp</span>
+            <input type="checkbox" class="ios-toggle" id="quick-macro-on" />
+          </label>
+
+          <details class="remote-more">
+            <summary>More</summary>
+            <div class="remote-more-list">
+              <div id="window-switches-list"></div>
+              <label class="ios-row slim">
+                <span>Room Labels</span>
+                <input type="checkbox" class="ios-toggle sm" id="chk-labels" checked />
+              </label>
+              <label class="ios-row slim">
+                <span>Light Beam Cones</span>
+                <input type="checkbox" class="ios-toggle sm" id="chk-light-cones" />
+              </label>
+              <label class="ios-row slim">
+                <span>Camera FOV Lines</span>
+                <input type="checkbox" class="ios-toggle sm" id="chk-frustum" />
+              </label>
+            </div>
+          </details>
+        </div>
+      </aside>
+
+      <!-- Floating Right Live Phone Camera Frame -->
+      <section class="iphone-shell" id="phone-preview" aria-label="Live camera preview">
+        <div class="iphone-meta">
+          <span class="rec-indicator" aria-hidden="true"></span>
+          <span id="vf-label">Phone Camera · Talking at Desk</span>
+          <button type="button" class="ghost-icon" id="btn-vf-size" title="Resize camera preview">⤢</button>
+        </div>
+
+        <div class="iphone-bezel aspect-9-16" id="vf-frame-wrap">
+          <div class="dynamic-island" aria-hidden="true"></div>
+          <canvas id="vf-canvas" width="270" height="480"></canvas>
+
+          <div class="vf-safe-zones" id="vf-safe-zones" hidden>
+            <div class="sz-top">Title</div>
+            <div class="sz-right">UI</div>
+            <div class="sz-bottom">Captions</div>
+          </div>
+
+          <!-- Native Camera-style Circular Lens Picker -->
+          <div class="ios-lens-bar" id="lens-strip">
+            <button type="button" class="lens-dot" data-lens="13">.5</button>
+            <button type="button" class="lens-dot active" data-lens="24">1×</button>
+            <button type="button" class="lens-dot" data-lens="48">2</button>
+          </div>
+        </div>
+
+        <label class="guides-toggle">
+          <input type="checkbox" id="chk-safe-zones" />
+          <span>9:16 safe guides</span>
+        </label>
+      </section>
+
+      <!-- Calm Bottom Hint (hidden while editing an item) -->
+      <div class="bottom-hint" id="bottom-hint">
+        Drag to orbit · Double-click floor to focus · Click any light, camera, or furniture to move or edit
+      </div>
+
+      <!-- Subtle Toast Notification (Copy Config / Export feedback) -->
+      <div class="toast-pill" id="toast-pill" role="status" aria-live="polite" hidden></div>
+
+      <!-- Floating Bottom Inspector Pill (Appears when selecting an item) -->
+      <div class="selected-dock" id="selected-card" hidden>
+        <div class="sel-header">
+          <div>
+            <strong id="sel-name">Main Softbox</strong>
+            <span class="sel-sub" id="sel-pos">Drag on floor to reposition</span>
+          </div>
+          <div class="sel-btns">
+            <button type="button" class="dock-btn" id="btn-rot-left">↺ Turn</button>
+            <button type="button" class="dock-btn" id="btn-rot-right">↻ Turn</button>
+            <button type="button" class="dock-btn" id="btn-aim-chair">Aim at Chair</button>
+            <button type="button" class="dock-btn danger" id="btn-delete-item" hidden>Remove</button>
+            <button type="button" class="pill-white sm" id="btn-deselect">Done</button>
+          </div>
+        </div>
+
+        <!-- Light Controls -->
+        <div class="sel-row" id="sel-light-row" hidden>
+          <label class="ios-row inline">
+            <span>Power</span>
+            <input type="checkbox" class="ios-toggle sm" id="insp-light-on" checked />
+          </label>
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="insp-intensity">Brightness</label>
+              <span id="insp-intensity-val">100%</span>
+            </div>
+            <input type="range" id="insp-intensity" min="0" max="180" value="100" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="insp-kelvin">Warmth</label>
+              <span id="insp-kelvin-val">Clean White</span>
+            </div>
+            <input type="range" id="insp-kelvin" class="kelvin-slider" min="2200" max="6500" step="50" value="5200" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="insp-y">Height</label>
+              <span id="insp-y-val">5 ft 3 in</span>
+            </div>
+            <input type="range" id="insp-y" min="6" max="88" step="1" value="63" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="insp-tilt">Tilt</label>
+              <span id="insp-tilt-val">-22°</span>
+            </div>
+            <input type="range" id="insp-tilt" min="-70" max="70" step="1" value="-22" />
+          </div>
+        </div>
+
+        <!-- Furniture Exact Inches -->
+        <div class="sel-row" id="sel-size-row" hidden>
+          <span class="size-tag">Size (inches):</span>
+          <label class="dim-box">W <input type="number" id="insp-w" min="4" max="180" step="1" />"</label>
+          <label class="dim-box">D <input type="number" id="insp-d" min="1" max="180" step="1" />"</label>
+          <label class="dim-box">H <input type="number" id="insp-h" min="1" max="120" step="1" />"</label>
+        </div>
+
+        <!-- Camera Height & Tilt -->
+        <div class="sel-row" id="sel-cam-row" hidden>
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="insp-cam-y">Camera Height</label>
+              <span id="insp-cam-y-val">3 ft 11 in</span>
+            </div>
+            <input type="range" id="insp-cam-y" min="24" max="76" step="1" value="47" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="insp-cam-pitch">Tilt Up / Down</label>
+              <span id="insp-cam-pitch-val">-2°</span>
+            </div>
+            <input type="range" id="insp-cam-pitch" min="-75" max="35" step="1" value="-2" />
+          </div>
+        </div>
+
+        <p class="sel-tip" id="sel-tip"></p>
+      </div>
+    </div>
+
+    <!-- Modal 1: Before & After Renders + Reference Room Photos -->
+    <dialog id="modal-mockups" class="studio-dialog wide-dialog" closedby="any" aria-labelledby="mockups-title">
+      <div class="dialog-head">
+        <div>
+          <h1 id="mockups-title">Room Renders · Before &amp; After</h1>
+          <p class="dialog-sub">Compare your real room photos against upgraded renders before buying any gear.</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="pill-glass" autofocus>Close</button>
+        </form>
+      </div>
+      <div class="dialog-body">
+        <div id="mockups-compare-wrap" hidden>
+          <div class="compare-tabs" id="mockup-selector"></div>
+          <div class="compare-stage">
+            <div class="compare-box">
+              <img id="compare-before-img" alt="Original room before studio upgrades" />
+              <div class="compare-after-clip" id="compare-after-clip">
+                <img id="compare-after-img" alt="Upgraded studio render" />
+              </div>
+              <span class="compare-tag tag-left">TODAY</span>
+              <span class="compare-tag tag-right" id="compare-after-label">UPGRADED</span>
+              <div class="compare-divider" id="compare-divider">
+                <div class="compare-handle" id="compare-handle" aria-hidden="true">◂▸</div>
+              </div>
+            </div>
+            <div class="compare-slider-bar">
+              <label for="compare-range">Slide to compare</label>
+              <input type="range" id="compare-range" min="0" max="100" step="any" value="45" />
+            </div>
+          </div>
+        </div>
+
+        <div id="mockups-empty-state" class="empty-state-card" hidden>
+          <div class="empty-icon" aria-hidden="true">✦</div>
+          <h2>No Before &amp; After Renders Yet</h2>
+          <p>
+            Drop a baseline camera-angle photo (<code>00-before.jpg</code>) and upgraded renders (<code>01-after.jpg</code>,
+            <code>04-vertical.jpg</code>, <code>05-wide.jpg</code>) into <code>mockups/</code>, or ask your AI agent to generate
+            photorealistic previews from your room photos.
+          </p>
+        </div>
+
+        <h2 class="gallery-heading">Reference Room Photos</h2>
+        <div class="photo-grid" id="original-photos-grid"></div>
+        <p id="photos-empty-state" class="empty-inline-note" hidden>
+          No photos in <code>photos/</code> yet. Drop 4–6 shots of your room into <code>photos/</code> (all walls + camera view) so your AI agent can match your exact space.
+        </p>
+      </div>
+    </dialog>
+
+    <!-- Modal 2: Step-by-Step Budget Plan + Export Config -->
+    <dialog id="modal-plan" class="studio-dialog wide-dialog" closedby="any" aria-labelledby="plan-title">
+      <div class="dialog-head">
+        <div>
+          <h1 id="plan-title">Step-by-Step Studio Plan</h1>
+          <p class="dialog-sub" id="plan-subtitle">Start with $0 fixes today, then upgrade in stages with zero guesswork.</p>
+        </div>
+        <div class="dialog-head-actions">
+          <button type="button" class="pill-glass" id="btn-download-config">Download JSON</button>
+          <form method="dialog">
+            <button type="submit" class="pill-glass" autofocus>Close</button>
+          </form>
+        </div>
+      </div>
+      <div class="dialog-body plan-grid" id="plan-content"></div>
+    </dialog>
+
+    <!-- Modal 3: Add Item -->
+    <dialog id="modal-add-prop" class="studio-dialog" closedby="any" aria-labelledby="add-prop-title">
+      <div class="dialog-head">
+        <div>
+          <h1 id="add-prop-title">Add Item to Test in 3D</h1>
+          <p class="dialog-sub">Drop a lamp, accent panel, plant, or custom inch-sized box into your room before buying.</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="pill-glass">Close</button>
+        </form>
+      </div>
+      <div class="dialog-body">
+        <div class="add-prop-grid" id="add-prop-grid"></div>
+        <div id="restore-section" hidden>
+          <h2 class="gallery-heading" style="margin-top:18px;">Removed From Room (Click to Bring Back)</h2>
+          <div class="add-prop-grid" id="restore-prop-grid"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

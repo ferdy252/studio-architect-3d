@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio-architect-3d.local/room.schema.json",
+  "title": "Studio Architect 3D Room Configuration",
+  "description": "Data-driven 3D room layout, lighting stages, camera shot presets, and phased upgrade plan. All spatial measurements are in real inches (X: 0=west wall to widthIn=east wall; Z: 0=north wall to lengthIn=south wall; Y: 0=floor to heightIn=ceiling).",
+  "type": "object",
+  "required": ["meta", "room", "items", "stages", "formats"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "description": "Browser tab title and workspace name." },
+        "subtitle": { "type": "string", "description": "Short room dimensions or summary." },
+        "cameraName": { "type": "string", "default": "Phone Camera", "description": "Label shown above the live camera viewfinder." },
+        "planSubtitle": { "type": "string", "description": "Subtitle shown inside the Step-by-Step Plan modal." }
+      }
+    },
+    "room": {
+      "type": "object",
+      "required": ["widthIn", "lengthIn", "heightIn"],
+      "additionalProperties": false,
+      "properties": {
+        "widthIn": { "type": "number", "minimum": 60, "maximum": 480, "description": "Room width along X axis in inches (west wall X=0 to east wall X=widthIn)." },
+        "lengthIn": { "type": "number", "minimum": 60, "maximum": 480, "description": "Room length along Z axis in inches (north wall Z=0 to south wall Z=lengthIn)." },
+        "heightIn": { "type": "number", "minimum": 72, "maximum": 192, "description": "Ceiling height along Y axis in inches (default 96 = 8 ft)." },
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "wall": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#e2d5c1" },
+            "floor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#b8b0a6" },
+            "ceiling": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#f2f1ed" },
+            "trim": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#f4f3ef" },
+            "curtain": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#18191e" }
+          }
+        },
+        "ceilingLight": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "x": { "type": "number", "description": "X position in inches (defaults to room center)." },
+            "z": { "type": "number", "description": "Z position in inches (defaults to room center)." }
+          }
+        },
+        "windows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "wall", "centerIn"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "description": "Unique window ID (e.g. 'w1', 'w2')." },
+              "label": { "type": "string", "description": "Human-friendly label for curtain switch." },
+              "wall": { "type": "string", "enum": ["north", "south", "west", "east"], "description": "Which wall holds this window (north=Z:0, south=Z:lengthIn, west=X:0, east=X:widthIn)." },
+              "centerIn": { "type": "number", "minimum": 12, "description": "Center offset along the wall in inches (X for north/south, Z for west/east)." },
+              "widthIn": { "type": "number", "minimum": 18, "maximum": 144, "default": 36 },
+              "heightIn": { "type": "number", "minimum": 18, "maximum": 96, "default": 54 },
+              "sillIn": { "type": "number", "minimum": 0, "maximum": 72, "default": 28 },
+              "openStyle": { "type": "string", "enum": ["curtains_open", "blinds", "bare"], "default": "curtains_open", "description": "Appearance when blackout curtain is open." }
+            }
+          }
+        },
+        "door": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "wall": { "type": "string", "enum": ["north", "south", "west", "east"] },
+            "centerIn": { "type": "number", "minimum": 18, "description": "Center offset along the wall in inches." },
+            "widthIn": { "type": "number", "minimum": 24, "maximum": 72, "default": 34 },
+            "heightIn": { "type": "number", "minimum": 68, "maximum": 96, "default": 81 },
+            "open": { "type": "boolean", "default": true, "description": "True renders an open doorway into a hallway; false renders a closed paneled door." }
+          }
+        }
+      }
+    },
+    "avatar": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "type": "boolean", "default": true },
+        "glasses": { "type": "boolean", "default": true, "description": "Includes specular eyeglass lenses to preview lighting glare angles." },
+        "shirtColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#3f434a" },
+        "skinColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#c99672" },
+        "hairColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#2b2522" },
+        "standingPos": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "number" },
+            "z": { "type": "number" },
+            "rotDeg": { "type": "number" }
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/studioItem" }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "env"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "description": "Unique stage key (e.g. 'current', 'phase1_free', 'phase1_100', 'phase2_pro')." },
+          "label": { "type": "string", "description": "Short pill label shown in top stage bar." },
+          "caption": { "type": "string", "description": "Plain-English caption shown under the stage bar (supports <strong>)." },
+          "env": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ceilingOn": { "type": "boolean", "default": false },
+              "curtainsClosed": {
+                "type": "object",
+                "additionalProperties": { "type": "boolean" },
+                "description": "Map of window id -> boolean (true = blackout curtain closed)."
+              }
+            }
+          },
+          "overrides": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/$defs/itemOverride" },
+            "description": "Per-item property overrides applied on top of base items[] for this stage."
+          }
+        }
+      }
+    },
+    "formats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "tag", "aspect", "lensMm", "camPos", "camTarget"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "tag": { "type": "string" },
+          "desc": { "type": "string" },
+          "aspect": { "type": "string", "enum": ["9:16", "16:9"] },
+          "lensMm": { "type": "number", "minimum": 10, "maximum": 120 },
+          "camPos": { "$ref": "#/$defs/vec3In" },
+          "camTarget": { "$ref": "#/$defs/vec3In" },
+          "mannequinMode": { "type": "string", "enum": ["seated", "standing"], "default": "seated" },
+          "recommendedScene": { "type": "string", "enum": ["talking_head", "warm_macro"], "default": "talking_head" }
+        }
+      }
+    },
+    "plan": {
+      "type": "array",
+      "description": "Phased upgrade & shopping cards rendered inside the Plan modal.",
+      "items": {
+        "type": "object",
+        "required": ["title", "budget", "items"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "budget": { "type": "string" },
+          "highlight": { "type": "boolean", "default": false },
+          "items": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "addableProps": {
+      "type": "array",
+      "description": "Optional custom templates for the + Add modal (uses clean built-in defaults if omitted).",
+      "items": {
+        "type": "object",
+        "required": ["label", "desc", "template"],
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string" },
+          "desc": { "type": "string" },
+          "template": { "$ref": "#/$defs/studioItem" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec3In": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "lightConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "on": { "type": "boolean", "default": true },
+        "intensity": { "type": "number", "minimum": 0, "maximum": 200, "default": 100 },
+        "kelvin": { "type": "number", "minimum": 1800, "maximum": 9000, "default": 5200 },
+        "customHex": { "type": ["string", "integer", "null"], "description": "Optional RGB hex override like '#3b82f6' for colored accent lights." },
+        "spread": { "type": "number", "minimum": 12, "maximum": 95, "default": 58 },
+        "tiltDeg": { "type": "number", "minimum": -85, "maximum": 85, "default": -22 },
+        "shadows": { "type": "boolean", "default": false }
+      }
+    },
+    "studioItem": {
+      "type": "object",
+      "required": ["id", "name", "category", "kind", "x", "y", "z"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "label": { "type": "string", "description": "Short floating 3D badge label." },
+        "showLabel": { "type": "boolean", "default": false },
+        "isNew": { "type": "boolean", "default": false, "description": "Highlights item as a suggested upgrade rather than already owned." },
+        "category": { "type": "string", "enum": ["furniture", "desk_item", "decor", "light", "camera"] },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "wood_desk",
+            "l_desk",
+            "exec_chair",
+            "bookshelf",
+            "side_chair",
+            "side_table",
+            "custom_box",
+            "monitor_main",
+            "monitor_secondary",
+            "laptop",
+            "boom_mic",
+            "wall_frames",
+            "wood_slats",
+            "plant",
+            "desk_mat",
+            "softbox",
+            "led_panel",
+            "led_wand",
+            "practical_lamp",
+            "macro_lamp",
+            "uplight",
+            "camera"
+          ]
+        },
+        "x": { "type": "number", "description": "X coordinate in inches from west wall." },
+        "y": { "type": "number", "description": "Y elevation in inches from floor (0 for floor furniture, desk height for desk items, mount height for lights/camera)." },
+        "z": { "type": "number", "description": "Z coordinate in inches from north wall." },
+        "rotDeg": { "type": "number", "default": 0, "description": "Yaw rotation in degrees (0 faces +Z south, 90 faces +X east, -90 faces -X west, 180 faces -Z north)." },
+        "w": { "type": "number", "minimum": 1, "maximum": 240, "default": 24 },
+        "d": { "type": "number", "minimum": 0.2, "maximum": 240, "default": 24 },
+        "h": { "type": "number", "minimum": 0.2, "maximum": 144, "default": 24 },
+        "visible": { "type": "boolean", "default": true },
+        "mountStyle": { "type": "string", "enum": ["stand", "clamp", "auto"] },
+        "camPitchDeg": { "type": "number", "minimum": -80, "maximum": 60 },
+        "screenLabel": { "type": "string", "description": "Optional text shown on monitor/laptop screen." },
+        "artStyle": { "type": "string", "enum": ["geometric", "botanical", "minimal"], "default": "geometric" },
+        "light": { "$ref": "#/$defs/lightConfig" },
+        "tip": { "type": "string", "description": "Helpful tip shown in bottom inspector dock when selected." }
+      }
+    },
+    "itemOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "rotDeg": { "type": "number" },
+        "w": { "type": "number" },
+        "d": { "type": "number" },
+        "h": { "type": "number" },
+        "visible": { "type": "boolean" },
+        "mountStyle": { "type": "string", "enum": ["stand", "clamp", "auto"] },
+        "camPitchDeg": { "type": "number" },
+        "light": { "$ref": "#/$defs/lightConfig" }
+      }
+    }
+  }
+}

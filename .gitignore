@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# Privacy safeguard: ignore user-dropped room photos and before/after renders
+# so personal bedroom photos are never accidentally committed to git.
+photos/*
+!photos/README.md
+!photos/.gitkeep
+
+mockups/*
+!mockups/README.md
+!mockups/.gitkeep
