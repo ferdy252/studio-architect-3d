@@ -29,11 +29,11 @@ Before editing `room.config.json`, read:
 - Configure `avatar` (`glasses: true` if the user wears glasses so specular reflections are visible in 3D).
 
 ### 3. Build Grounded Base Inventory (`items[]`)
-Choose exclusively from the 22 valid `kind` values:
-- `furniture`: `wood_desk`, `l_desk`, `exec_chair`, `bookshelf`, `side_chair`, `side_table`, `custom_box`
+Choose exclusively from the 37 valid `kind` values in `room.schema.json`:
+- `furniture`: `wood_desk`, `l_desk`, `exec_chair`, `bookshelf`, `side_chair`, `side_table`, `side_table_white`, `custom_box`
 - `desk_item`: `monitor_main`, `monitor_secondary`, `laptop`, `boom_mic`
-- `decor`: `wall_frames` (`artStyle`: `"geometric" | "botanical" | "minimal"`), `wood_slats`, `plant`, `desk_mat`
-- `light`: `softbox` (`mountStyle`: `"stand" | "clamp"`), `led_panel`, `led_wand` (supports `light.customHex`), `practical_lamp`, `macro_lamp`, `uplight`
+- `decor`: `wall_frames` (`artStyle`: `"geometric" | "botanical" | "minimal"`), `framed_jersey` (`jersey`: `{ team, number, primaryColor, accentColor, textColor, style }`), `wood_slats`, `acoustic_hex`, `pegboard_skadis`, `floating_shelves`, `plant`, `plant_monstera`, `plant_fiddle`, `plant_pothos`, `pixel_clock`, `headphone_stand`, `display_box`, `desk_mat`
+- `light`: `softbox` (`mountStyle`: `"stand" | "clamp"`), `led_panel`, `led_wand` (`light.customHex`), `practical_lamp`, `orb_lamp_fado`, `edison_cage`, `corner_bar_lamp`, `neon_sign` (`signText`, `signSubtext`), `macro_lamp`, `uplight`
 - `camera`: `camera` (`mountStyle`: `"auto" | "stand" | "clamp"`, `camPitchDeg`)
 
 Grounding & orientation checklist:
@@ -51,8 +51,9 @@ Grounding & orientation checklist:
    - Light 3: Warm `2650K–2700K` `practical_lamp` on the opposite third (`side_table`) + `wall_frames` + `plant` + blackout curtains (`curtainsClosed: true`).
 4. **`phase2_pro` (`4. Dream`):** Add architectural texture (`wood_slats`), space-saving `mountStyle: "clamp"` key light, `desk_mat`, and dedicated `macro_lamp` for 1-switch B-roll.
 
-### 5. Sync Camera Presets (`formats[]`) & Phased Plan (`plan[]`)
+### 5. Sync Camera Presets (`formats[]`), Custom Swappable Catalog (`catalog[]`) & Phased Plan (`plan[]`)
 - Align `formats[]` (`vertical_short`, `youtube_wide`, `standing_talk`, `warm_macro`, `screen_demo`) with the room's actual desk, seated eye height (`~46"–48"`), standing position (`avatar.standingPos`), and `camera_main` coordinates.
+- When the user wants to browse and swap personalized decor (favorite sports jerseys, custom neon brand sign, plants, lamps, shelves, or real shopping links), ask about their interests/vibe/budget if not provided, research real prices & store links, and populate `catalog[]` in `room.config.json`. Use `framed_jersey` (with custom `jersey` colors/number/style) and `neon_sign` (with custom `signText` / `signSubtext`) plus matching `slot` keys (`wall_right`, `wall_sign`, `back_accent`, `table_lamp`, `side_table`, `floor_plant`, `corner_light`, `shelf_plant`, `prop_extra`) so items auto-swap cleanly in 1 click without overlapping.
 - Write concrete, room-specific checklists in `plan[]` (`Step 1 · $0 Fixes`, `Phase 1 · Under-$100`, `Phase 2 · Pro`) with realistic estimated costs.
 
 ### 6. Validate & Verify

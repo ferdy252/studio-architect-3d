@@ -170,6 +170,39 @@
         }
       }
     },
+    "catalog": {
+      "type": "array",
+      "description": "Optional agent-personalized swappable items (custom jerseys, neon signs, art, lamps, plants, shelves, props & shop links) merged at the top of the visual Room Catalog modal.",
+      "items": {
+        "type": "object",
+        "required": ["catalogId", "tab", "name", "template"],
+        "additionalProperties": false,
+        "properties": {
+          "catalogId": { "type": "string" },
+          "tab": { "type": "string", "enum": ["wall", "lights", "plants", "furniture", "props"] },
+          "slot": { "type": "string", "enum": ["wall_right", "wall_sign", "back_accent", "table_lamp", "side_table", "floor_plant", "corner_light", "shelf_plant", "prop_extra"] },
+          "name": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "price": { "type": "number", "minimum": 0 },
+          "priceNote": { "type": "string" },
+          "shopLabel": { "type": "string" },
+          "shopUrl": { "type": "string" },
+          "badge": { "type": "string" },
+          "previewStyle": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "bg": { "type": "string" },
+              "accent": { "type": "string" },
+              "fg": { "type": "string" },
+              "icon": { "type": "string", "enum": ["jersey", "prints", "slats", "hex", "neon", "wand", "orb", "orb_lg", "cage", "bar", "sunset", "plant", "monstera", "tree", "pothos", "table", "pegboard", "shelves", "clock", "headphones", "box"] },
+              "text": { "type": "string" }
+            }
+          },
+          "template": { "$ref": "#/$defs/studioItem" }
+        }
+      }
+    },
     "addableProps": {
       "type": "array",
       "description": "Optional custom templates for the + Add modal (uses clean built-in defaults if omitted).",
@@ -229,19 +262,34 @@
             "bookshelf",
             "side_chair",
             "side_table",
+            "side_table_white",
             "custom_box",
             "monitor_main",
             "monitor_secondary",
             "laptop",
             "boom_mic",
             "wall_frames",
+            "framed_jersey",
             "wood_slats",
+            "acoustic_hex",
+            "pegboard_skadis",
+            "floating_shelves",
             "plant",
+            "plant_monstera",
+            "plant_fiddle",
+            "plant_pothos",
+            "pixel_clock",
+            "headphone_stand",
+            "display_box",
             "desk_mat",
             "softbox",
             "led_panel",
             "led_wand",
             "practical_lamp",
+            "orb_lamp_fado",
+            "edison_cage",
+            "corner_bar_lamp",
+            "neon_sign",
             "macro_lamp",
             "uplight",
             "camera"
@@ -259,6 +307,24 @@
         "camPitchDeg": { "type": "number", "minimum": -80, "maximum": 60 },
         "screenLabel": { "type": "string", "description": "Optional text shown on monitor/laptop screen." },
         "artStyle": { "type": "string", "enum": ["geometric", "botanical", "minimal"], "default": "geometric" },
+        "signText": { "type": "string", "description": "Primary glowing text for kind='neon_sign' (e.g., channel name or 'ON AIR')." },
+        "signSubtext": { "type": "string", "description": "Secondary line under signText for kind='neon_sign'." },
+        "jersey": {
+          "type": "object",
+          "description": "Custom team/color/number styling for kind='framed_jersey'.",
+          "additionalProperties": false,
+          "properties": {
+            "team": { "type": "string" },
+            "number": { "type": "string" },
+            "primaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+            "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+            "textColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+            "style": { "type": "string", "enum": ["pinstripe", "basketball", "football", "solid"], "default": "solid" }
+          }
+        },
+        "slot": { "type": "string", "description": "Optional auto-swap slot name (e.g., 'wall_right', 'table_lamp', 'floor_plant')." },
+        "price": { "type": "number", "minimum": 0, "description": "Estimated item price in USD for live upgrade budget tally." },
+        "shopUrl": { "type": "string", "description": "Optional product/search URL shown as a Shop link." },
         "light": { "$ref": "#/$defs/lightConfig" },
         "tip": { "type": "string", "description": "Helpful tip shown in bottom inspector dock when selected." }
       }

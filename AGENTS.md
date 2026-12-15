@@ -84,17 +84,24 @@ All spatial measurements are in **real inches**:
 - `"stages"` *(required, min 1)*: Stage progression pills (`current`, `phase1_free`, `phase1_100`, `phase2_pro`), each defining `{ id, label, caption, env: { ceilingOn, curtainsClosed }, overrides }`.
 - `"formats"` *(required, min 1)*: Live camera viewfinder presets (`aspect`: `"9:16" | "16:9"`, `lensMm`, `camPos`, `camTarget`, `mannequinMode`: `"seated" | "standing"`, `recommendedScene`: `"talking_head" | "warm_macro"`).
 - `"plan"` *(optional)*: Array of phased checklist/shopping cards (`{ title, budget, highlight, items[] }`) shown in the **Plan** modal.
-- `"addableProps"` *(optional)*: Custom templates for the `+ Add` modal (omit to use built-in defaults).
+- `"catalog"` *(optional)*: Array of custom swappable items (`{ catalogId, tab, slot, name, subtitle, price, priceNote, shopLabel, shopUrl, badge, previewStyle, template }`) merged at the top of the **Catalog** modal. Use this whenever a user asks to personalize their background with specific sports jerseys (`framed_jersey`), channel neon signs (`neon_sign`), lamps, plants, shelves, or real shopping links!
+- `"addableProps"` *(optional, legacy)*: Still accepted by schema; prefer `"catalog"` for rich visual swappable cards.
 
-### All 22 Built-In Procedural Item Kinds (`items[].kind`)
+### All 37 Built-In Procedural Item Kinds (`items[].kind`)
 
 | `category` | Allowed `kind` values | Notable Optional Fields |
 | :--- | :--- | :--- |
-| `furniture` | `wood_desk`, `l_desk`, `exec_chair`, `bookshelf`, `side_chair`, `side_table`, `custom_box` | `w`, `d`, `h`, `isNew` |
+| `furniture` | `wood_desk`, `l_desk`, `exec_chair`, `bookshelf`, `side_chair`, `side_table`, `side_table_white`, `custom_box` | `w`, `d`, `h`, `isNew`, `slot`, `price`, `shopUrl` |
 | `desk_item` | `monitor_main`, `monitor_secondary`, `laptop`, `boom_mic` | `screenLabel` (displays & laptop) |
-| `decor` | `wall_frames`, `wood_slats`, `plant`, `desk_mat` | `artStyle`: `"geometric"` \| `"botanical"` \| `"minimal"` (for `wall_frames`) |
-| `light` | `softbox`, `led_panel`, `led_wand`, `practical_lamp`, `macro_lamp`, `uplight` | `mountStyle`: `"stand"` \| `"clamp"`, `light: { on, intensity, kelvin, customHex, spread, tiltDeg, shadows }` |
+| `decor` | `wall_frames`, `framed_jersey`, `wood_slats`, `acoustic_hex`, `pegboard_skadis`, `floating_shelves`, `plant`, `plant_monstera`, `plant_fiddle`, `plant_pothos`, `pixel_clock`, `headphone_stand`, `display_box`, `desk_mat` | `artStyle`: `"geometric"` \| `"botanical"` \| `"minimal"` (`wall_frames`); `jersey`: `{ team, number, primaryColor, accentColor, textColor, style: "pinstripe" \| "basketball" \| "football" \| "solid" }` (`framed_jersey`) |
+| `light` | `softbox`, `led_panel`, `led_wand`, `practical_lamp`, `orb_lamp_fado`, `edison_cage`, `corner_bar_lamp`, `neon_sign`, `macro_lamp`, `uplight` | `mountStyle`: `"stand"` \| `"clamp"`, `signText` & `signSubtext` (`neon_sign`), `light: { on, intensity, kelvin, customHex, spread, tiltDeg, shadows }` |
 | `camera` | `camera` | `mountStyle`: `"auto"` \| `"stand"` \| `"clamp"`, `camPitchDeg` |
+
+### Agent-Driven Personalization (`catalog[]`)
+When a user asks to customize their backdrop or build an inventory of ideas to try:
+1. Ask (or use) their favorite aesthetics, hobbies, sports teams, channel name, and target budget.
+2. Gather real product links & realistic prices (e.g., jersey shadowboxes, LED light wands, frosted orb lamps, plants, pegboards, floating shelves).
+3. Populate `catalog[]` in `room.config.json` with `slot` values (`wall_right`, `wall_sign`, `back_accent`, `table_lamp`, `side_table`, `floor_plant`, `corner_light`, `shelf_plant`, `prop_extra`) so clicking **Swap in Room** cleanly replaces the matching slot with zero overlaps, auto-updates the live budget tally, and shows real **Shop ↗** links!
 
 ### `stages[].overrides` Rules
 - Keys in `overrides` must match existing `id` values in `items[]`.

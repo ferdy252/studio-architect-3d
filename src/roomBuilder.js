@@ -180,6 +180,214 @@ function createWallTexture(baseHex = '#e2d5c1') {
   return tex;
 }
 
+export function setRoomWallColor(shell, baseHex = '#e2d5c1') {
+  if (!shell || !shell.wallMaterials || shell.wallMaterials.length === 0) return;
+  const prevMaps = new Set();
+  for (const mat of shell.wallMaterials) {
+    if (mat.map) prevMaps.add(mat.map);
+  }
+  const newTex = createWallTexture(baseHex);
+  for (const mat of shell.wallMaterials) {
+    mat.map = newTex;
+    mat.needsUpdate = true;
+  }
+  prevMaps.forEach((tex) => tex.dispose());
+}
+
+// Generic customizable framed sports jersey canvas texture (team, number, colors, style)
+function createCustomJerseyTexture(cfg = {}) {
+  const team = (cfg.team || 'STUDIO').toUpperCase().slice(0, 12);
+  const number = String(cfg.number || '24').slice(0, 3);
+  const primary = cfg.primaryColor || '#1e3a5f';
+  const accent = cfg.accentColor || '#f59e0b';
+  const textCol = cfg.textColor || '#ffffff';
+  const style = cfg.style || 'solid';
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 360;
+  canvas.height = 480;
+  const ctx = canvas.getContext('2d');
+
+  // Matte black velvet shadowbox backing
+  ctx.fillStyle = '#111216';
+  ctx.fillRect(0, 0, 360, 480);
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.6)';
+  ctx.shadowBlur = 16;
+  ctx.shadowOffsetY = 6;
+
+  if (style === 'basketball') {
+    ctx.fillStyle = primary;
+    ctx.beginPath();
+    ctx.moveTo(114, 54); ctx.lineTo(84, 62); ctx.lineTo(84, 165); ctx.lineTo(94, 424);
+    ctx.lineTo(266, 424); ctx.lineTo(276, 165); ctx.lineTo(276, 62); ctx.lineTo(246, 54);
+    ctx.quadraticCurveTo(180, 118, 114, 54);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = accent;
+    ctx.fillRect(82, 165, 16, 260);
+    ctx.fillRect(262, 165, 16, 260);
+    ctx.fillStyle = textCol;
+    ctx.fillRect(98, 165, 5, 260);
+    ctx.fillRect(257, 165, 5, 260);
+    ctx.restore();
+
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(114, 56);
+    ctx.quadraticCurveTo(180, 120, 246, 56);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.font = '900 32px -apple-system, sans-serif';
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = accent;
+    ctx.fillStyle = textCol;
+    ctx.strokeText(team, 180, 186);
+    ctx.fillText(team, 180, 186);
+
+    ctx.font = '900 108px -apple-system, sans-serif';
+    ctx.lineWidth = 6;
+    ctx.strokeText(number, 180, 326);
+    ctx.fillText(number, 180, 326);
+  } else if (style === 'pinstripe') {
+    ctx.fillStyle = '#f4f6f8';
+    ctx.beginPath();
+    ctx.moveTo(118, 54); ctx.lineTo(50, 96); ctx.lineTo(24, 182); ctx.lineTo(78, 204);
+    ctx.lineTo(92, 168); ctx.lineTo(92, 424); ctx.lineTo(268, 424); ctx.lineTo(268, 168);
+    ctx.lineTo(282, 204); ctx.lineTo(336, 182); ctx.lineTo(310, 96); ctx.lineTo(242, 54);
+    ctx.quadraticCurveTo(180, 96, 118, 54);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = primary;
+    for (let x = 24; x < 340; x += 14) {
+      ctx.fillRect(x, 50, 2.5, 390);
+    }
+    ctx.fillStyle = '#f4f6f8';
+    ctx.fillRect(172, 74, 16, 360);
+    ctx.fillStyle = primary;
+    ctx.fillRect(171, 74, 3, 360);
+    ctx.fillRect(187, 74, 3, 360);
+    ctx.fillRect(20, 170, 80, 10);
+    ctx.fillRect(260, 170, 80, 10);
+    ctx.fillStyle = accent;
+    ctx.fillRect(20, 180, 80, 6);
+    ctx.fillRect(260, 180, 80, 6);
+    ctx.restore();
+
+    ctx.textAlign = 'center';
+    ctx.font = 'italic 900 42px Georgia, serif';
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = accent;
+    ctx.fillStyle = primary;
+    ctx.strokeText(team, 180, 182);
+    ctx.fillText(team, 180, 182);
+
+    ctx.font = '900 92px -apple-system, sans-serif';
+    ctx.lineWidth = 6;
+    ctx.strokeText(number, 180, 315);
+    ctx.fillText(number, 180, 315);
+  } else {
+    // Football / Classic Solid Jersey
+    ctx.fillStyle = primary;
+    ctx.beginPath();
+    ctx.moveTo(116, 54); ctx.lineTo(44, 88); ctx.lineTo(22, 186); ctx.lineTo(86, 206);
+    ctx.lineTo(90, 174); ctx.lineTo(88, 424); ctx.lineTo(272, 424); ctx.lineTo(270, 174);
+    ctx.lineTo(274, 206); ctx.lineTo(338, 186); ctx.lineTo(316, 88); ctx.lineTo(244, 54);
+    ctx.quadraticCurveTo(180, 102, 116, 54);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = accent;
+    ctx.fillRect(22, 146, 72, 16);
+    ctx.fillRect(266, 146, 72, 16);
+    ctx.fillStyle = textCol;
+    ctx.fillRect(22, 162, 72, 10);
+    ctx.fillRect(266, 162, 72, 10);
+    ctx.fillStyle = accent;
+    ctx.fillRect(88, 198, 12, 230);
+    ctx.fillRect(260, 198, 12, 230);
+    ctx.restore();
+
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(116, 56);
+    ctx.lineTo(180, 106);
+    ctx.lineTo(244, 56);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.font = '800 20px -apple-system, sans-serif';
+    ctx.fillStyle = textCol;
+    ctx.fillText(team, 180, 144);
+
+    ctx.font = '900 120px -apple-system, sans-serif';
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = accent;
+    ctx.fillStyle = textCol;
+    ctx.strokeText(number, 180, 305);
+    ctx.fillText(number, 180, 305);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Generic customizable glowing LED neon sign canvas texture
+function createCustomNeonTexture(signText = 'ON AIR', signSubtext = 'STUDIO · LIVE') {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 512, 256);
+
+  ctx.save();
+  ctx.shadowColor = '#ffffff';
+  ctx.shadowBlur = 22;
+  ctx.strokeStyle = '#ffffff';
+  ctx.fillStyle = '#ffffff';
+  ctx.lineWidth = 6;
+
+  // Sleek rounded neon border frame
+  ctx.beginPath();
+  ctx.roundRect(24, 32, 464, 192, 26);
+  ctx.stroke();
+
+  const mainText = (signText || 'ON AIR').toUpperCase().slice(0, 14);
+  const subText = (signSubtext || '').toUpperCase().slice(0, 26);
+  const fontSize = mainText.length > 9 ? 54 : 74;
+
+  ctx.textAlign = 'center';
+  ctx.font = `800 ${fontSize}px -apple-system, sans-serif`;
+  ctx.fillText(mainText, 256, subText ? 132 : 150);
+
+  if (subText) {
+    ctx.font = '600 22px -apple-system, sans-serif';
+    ctx.globalAlpha = 0.85;
+    ctx.fillText(subText, 256, 178);
+  }
+  ctx.restore();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function createOakTexture() {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
@@ -536,12 +744,16 @@ export function buildRoomShell(scene, config) {
   const wallThick = 0.24;
 
   const wallTex = createWallTexture(colors.wall || '#e2d5c1');
-  const wallMatBase = () =>
-    new THREE.MeshStandardMaterial({
+  const wallMaterials = [];
+  const wallMatBase = () => {
+    const m = new THREE.MeshStandardMaterial({
       map: wallTex,
       roughness: 0.92,
       metalness: 0.0
     });
+    wallMaterials.push(m);
+    return m;
+  };
 
   const trimMat = new THREE.MeshStandardMaterial({
     color: parseColorHex(colors.trim || '#f4f3ef', 0xf4f3ef),
@@ -932,6 +1144,7 @@ export function buildRoomShell(scene, config) {
       east: wallGroups.east,
       ceilingGroup
     },
+    wallMaterials,
     ceilingLight,
     domeGlassMat,
     windowControls,
@@ -1284,6 +1497,200 @@ export function buildStudioItemMesh(item) {
       leg.castShadow = true;
       body.add(leg);
     });
+  } else if (kind === 'side_table_white') {
+    const whiteMat = new THREE.MeshStandardMaterial({ color: 0xefeff2, roughness: 0.48 });
+    const outer = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), whiteMat);
+    outer.position.y = h / 2;
+    outer.castShadow = true;
+    outer.receiveShadow = true;
+    const cubby = new THREE.Mesh(
+      new THREE.BoxGeometry(w * 0.78, h * 0.72, 0.06),
+      new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.85 })
+    );
+    cubby.position.set(0, h * 0.5, d / 2 - 0.01);
+    const bin = new THREE.Mesh(
+      new THREE.BoxGeometry(w * 0.74, h * 0.68, d * 0.14),
+      new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.9 })
+    );
+    bin.position.set(0, h * 0.48, d / 2 - 0.02);
+    body.add(outer, cubby, bin);
+  } else if (kind === 'framed_jersey') {
+    const frameDepth = 0.16;
+    const caseBox = new THREE.Mesh(new THREE.BoxGeometry(w, h, frameDepth), matteBlack);
+    caseBox.position.set(0, h / 2, frameDepth / 2);
+    caseBox.castShadow = true;
+    const art = new THREE.Mesh(
+      new THREE.PlaneGeometry(w - 0.18, h - 0.18),
+      new THREE.MeshStandardMaterial({ map: createCustomJerseyTexture(item.jersey || {}), roughness: 0.52 })
+    );
+    art.position.set(0, h / 2, frameDepth + 0.006);
+    const glass = new THREE.Mesh(
+      new THREE.PlaneGeometry(w - 0.16, h - 0.16),
+      new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.08, roughness: 0.1, clearcoat: 0.8 })
+    );
+    glass.position.set(0, h / 2, frameDepth + 0.014);
+    body.add(caseBox, art, glass);
+  } else if (kind === 'acoustic_hex') {
+    const feltMat = new THREE.MeshStandardMaterial({ color: 0x1c1e24, roughness: 0.94 });
+    const feltHi = new THREE.MeshStandardMaterial({ color: 0x262932, roughness: 0.9 });
+    const cols = 4;
+    const rows = 3;
+    const rad = Math.min(w / (cols * 1.7), h / (rows * 1.7));
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const hex = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad * 0.94, 0.1, 6), (r + c) % 2 === 0 ? feltMat : feltHi);
+        hex.rotation.x = Math.PI / 2;
+        hex.position.set(
+          (c - (cols - 1) / 2) * rad * 1.85 + (r % 2 ? rad * 0.5 : 0),
+          h * 0.2 + r * rad * 1.65,
+          0.05
+        );
+        hex.castShadow = true;
+        body.add(hex);
+      }
+    }
+  } else if (kind === 'pegboard_skadis') {
+    const board = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.06), matteBlack);
+    board.position.set(0, h / 2, 0.05);
+    board.castShadow = true;
+    const shelfLip = new THREE.Mesh(new THREE.BoxGeometry(w * 0.42, 0.06, 0.35), blackMetal);
+    shelfLip.position.set(-w * 0.22, h * 0.28, 0.22);
+    const propBox = new THREE.Mesh(
+      new THREE.BoxGeometry(0.45, 0.3, 0.24),
+      new THREE.MeshStandardMaterial({ color: 0xf4f4f5, roughness: 0.4 })
+    );
+    propBox.position.set(-w * 0.22, h * 0.28 + 0.18, 0.22);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.032, 8, 18, Math.PI), blackMetal);
+    band.position.set(w * 0.22, h * 0.62, 0.14);
+    const cupL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.09, 14), matteBlack);
+    cupL.rotation.z = Math.PI / 2;
+    cupL.position.set(w * 0.22 - 0.22, h * 0.56, 0.14);
+    const cupR = cupL.clone();
+    cupR.position.x = w * 0.22 + 0.22;
+    body.add(board, shelfLip, propBox, band, cupL, cupR);
+  } else if (kind === 'floating_shelves') {
+    const walnutMat = new THREE.MeshStandardMaterial({ color: 0x6b472e, roughness: 0.56 });
+    [h * 0.25, h * 0.78].forEach((sy, idx) => {
+      const plank = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, d), walnutMat);
+      plank.position.set(0, sy, d / 2);
+      plank.castShadow = true;
+      plank.receiveShadow = true;
+      body.add(plank);
+      if (idx === 0) {
+        const camBody = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 0.24), matteBlack);
+        camBody.position.set(-w * 0.24, sy + 0.2, d * 0.5);
+        const camLens = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.16, 14), blackMetal);
+        camLens.rotation.x = Math.PI / 2;
+        camLens.position.set(-w * 0.24, sy + 0.2, d * 0.64);
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.22, 0.4), new THREE.MeshStandardMaterial({ color: 0x272a32, roughness: 0.5 }));
+        box.position.set(w * 0.2, sy + 0.17, d * 0.5);
+        body.add(camBody, camLens, box);
+      } else {
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 0.26, 12), matteBlack);
+        pot.position.set(w * 0.25, sy + 0.19, d * 0.5);
+        const bush = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), new THREE.MeshStandardMaterial({ color: 0x2f6b3a, roughness: 0.75 }));
+        bush.position.set(w * 0.25, sy + 0.42, d * 0.5);
+        body.add(pot, bush);
+      }
+    });
+  } else if (kind === 'plant_monstera') {
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.3, w * 0.25, 1.05, 20), matteBlack);
+    pot.position.y = 0.52;
+    pot.castShadow = true;
+    body.add(pot);
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x265c32, roughness: 0.55, side: THREE.DoubleSide });
+    for (let i = 0; i < 12; i++) {
+      const ang = (i * Math.PI * 2) / 12 + (i % 2) * 0.25;
+      const reach = 0.45 + (i % 3) * 0.26;
+      const topY = 1.55 + (i % 4) * 0.42;
+      const stem = makeStrut(new THREE.Vector3(0, 0.9, 0), new THREE.Vector3(Math.cos(ang) * reach, topY, Math.sin(ang) * reach), 0.02, 0.025, leafMat);
+      const blade = new THREE.Mesh(new THREE.SphereGeometry(0.36 + (i % 2) * 0.1, 10, 8), leafMat);
+      blade.scale.set(1.0, 0.12, 1.25);
+      blade.position.set(Math.cos(ang) * (reach + 0.16), topY, Math.sin(ang) * (reach + 0.16));
+      blade.rotation.y = -ang;
+      blade.rotation.x = 0.35;
+      blade.castShadow = true;
+      body.add(stem, blade);
+    }
+  } else if (kind === 'plant_fiddle') {
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.28, w * 0.23, 1.15, 20), matteBlack);
+    pot.position.y = 0.58;
+    pot.castShadow = true;
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.08, h * 0.72, 10), new THREE.MeshStandardMaterial({ color: 0x5c4330, roughness: 0.9 }));
+    trunk.position.y = 0.9 + (h * 0.72) / 2;
+    body.add(pot, trunk);
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x2a5e2f, roughness: 0.52, side: THREE.DoubleSide });
+    for (let i = 0; i < 16; i++) {
+      const t = i / 16;
+      const ang = i * 2.3;
+      const ly = 2.0 + t * (h - 2.3);
+      const r = 0.28 + Math.sin(t * Math.PI) * 0.45;
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), leafMat);
+      leaf.scale.set(0.85, 0.12, 1.35);
+      leaf.position.set(Math.cos(ang) * r, ly, Math.sin(ang) * r);
+      leaf.rotation.y = -ang;
+      leaf.rotation.x = 0.25;
+      leaf.castShadow = true;
+      body.add(leaf);
+    }
+  } else if (kind === 'plant_pothos') {
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.19, 0.42, 16), new THREE.MeshStandardMaterial({ color: 0xe5e5e0, roughness: 0.6 }));
+    pot.position.y = 0.21;
+    body.add(pot);
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x357a3c, roughness: 0.58 });
+    for (let i = 0; i < 10; i++) {
+      const ang = (i * Math.PI * 2) / 10;
+      const lf = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), leafMat);
+      lf.scale.set(1, 0.3, 1.2);
+      lf.position.set(Math.cos(ang) * 0.2, 0.45 + (i % 2) * 0.08, Math.sin(ang) * 0.2);
+      body.add(lf);
+    }
+    for (let v = 0; v < 4; v++) {
+      const vx = (v - 1.5) * 0.14;
+      for (let k = 0; k < 5; k++) {
+        const lf = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 6), leafMat);
+        lf.scale.set(0.9, 0.25, 1.2);
+        lf.position.set(vx + Math.sin(k) * 0.04, 0.35 - k * 0.18, 0.26 + k * 0.02);
+        body.add(lf);
+      }
+    }
+  } else if (kind === 'pixel_clock') {
+    const clk = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matteBlack);
+    clk.position.y = h / 2;
+    const face = new THREE.Mesh(
+      new THREE.PlaneGeometry(w * 0.88, h * 0.78),
+      new THREE.MeshBasicMaterial({ map: createScreenTexture('12:45', '#38bdf8') })
+    );
+    face.position.set(0, h / 2, d / 2 + 0.006);
+    body.add(clk, face);
+  } else if (kind === 'headphone_stand') {
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.05, 16), matteBlack);
+    base.position.y = 0.025;
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.028, h * 0.85, 10), blackMetal);
+    post.position.y = h * 0.44;
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.036, 10, 20, Math.PI), matteBlack);
+    band.position.y = h * 0.7;
+    const cupL = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.1, 14), matteBlack);
+    cupL.rotation.z = Math.PI / 2;
+    cupL.position.set(-0.24, h * 0.62, 0);
+    const cupR = cupL.clone();
+    cupR.position.x = 0.24;
+    body.add(base, post, band, cupL, cupR);
+  } else if (kind === 'display_box') {
+    const glassBox = new THREE.Mesh(
+      new THREE.BoxGeometry(w, h, d),
+      new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, roughness: 0.12, clearcoat: 1 })
+    );
+    glassBox.position.y = h / 2;
+    const base = new THREE.Mesh(new THREE.BoxGeometry(w, 0.05, d), matteBlack);
+    base.position.y = 0.025;
+    const obj = new THREE.Mesh(
+      new THREE.SphereGeometry(0.26, 16, 12),
+      new THREE.MeshStandardMaterial({ color: 0x3b4252, roughness: 0.42, metalness: 0.3 })
+    );
+    obj.scale.set(1.2, 0.8, 0.9);
+    obj.position.y = 0.25;
+    body.add(base, obj, glassBox);
   } else if (kind === 'wall_frames') {
     const frameW = w * 0.46;
     const frameH = h;
@@ -1425,6 +1832,7 @@ function buildLightRig(item, body, blackMetal, matteBlack) {
   });
 
   let lightOriginZ = 0.14;
+  let extraSignMat = null;
 
   if (item.kind === 'softbox') {
     const w = inToFt(item.w || 20);
@@ -1464,6 +1872,46 @@ function buildLightRig(item, body, blackMetal, matteBlack) {
     tubeGlow.position.z = 0.032;
     headPivot.add(tubeBack, tubeGlow);
     lightOriginZ = 0.12;
+  } else if (item.kind === 'orb_lamp_fado') {
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.09, 20), blackMetal);
+    base.position.y = -0.37;
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 20), diffuserMat);
+    globe.position.y = 0.04;
+    headPivot.add(base, globe);
+  } else if (item.kind === 'edison_cage') {
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.12, 18), matteBlack);
+    base.position.y = -0.36;
+    const bulb = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.18, 8, 12), diffuserMat);
+    bulb.position.y = 0.05;
+    const cage = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.24, 0.28, 0.72, 8, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0x16181c, wireframe: true })
+    );
+    cage.position.y = 0.04;
+    headPivot.add(base, bulb, cage);
+  } else if (item.kind === 'corner_bar_lamp') {
+    const baseY = -yFt;
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.35, 0.08, 18), matteBlack);
+    foot.position.y = baseY + 0.04;
+    const barBack = new THREE.Mesh(new THREE.BoxGeometry(0.09, 4.4, 0.08), matteBlack);
+    barBack.position.set(0, baseY + 2.25, 0);
+    const barGlow = new THREE.Mesh(new THREE.BoxGeometry(0.065, 4.3, 0.04), diffuserMat);
+    barGlow.position.set(0, baseY + 2.25, 0.05);
+    headPivot.add(foot, barBack, barGlow);
+    lightOriginZ = 0.14;
+  } else if (item.kind === 'neon_sign') {
+    const w = inToFt(item.w || 22);
+    const h = inToFt(item.h || 11);
+    const backing = new THREE.Mesh(
+      new THREE.BoxGeometry(w, h, 0.05),
+      new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.14, roughness: 0.1 })
+    );
+    const signTex = createCustomNeonTexture(item.signText || 'ON AIR', item.signSubtext || 'STUDIO · LIVE');
+    const signMat = new THREE.MeshBasicMaterial({ map: signTex, transparent: true });
+    extraSignMat = signMat;
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), signMat);
+    face.position.z = 0.032;
+    headPivot.add(backing, face);
   } else if (item.kind === 'practical_lamp') {
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.1, 20), blackMetal);
     base.position.y = -0.28;
@@ -1489,7 +1937,7 @@ function buildLightRig(item, body, blackMetal, matteBlack) {
 
   body.add(headPivot);
 
-  const isOmni = item.kind === 'practical_lamp';
+  const isOmni = item.kind === 'practical_lamp' || item.kind === 'orb_lamp_fado' || item.kind === 'edison_cage' || item.kind === 'neon_sign';
   let threeLight;
   let targetObj = null;
   let beamCone = null;
@@ -1526,7 +1974,7 @@ function buildLightRig(item, body, blackMetal, matteBlack) {
     headPivot.add(beamCone);
   }
 
-  return { headPivot, diffuserMat, threeLight, targetObj, beamCone, isOmni };
+  return { headPivot, diffuserMat, threeLight, targetObj, beamCone, isOmni, extraSignMat };
 }
 
 function buildCameraRig(item, body, blackMetal, matteBlack) {
@@ -1602,6 +2050,11 @@ export function syncLightRigFromItem(item, lightBundle, showLightCones) {
   lightBundle.threeLight.color.setHex(hex);
   lightBundle.diffuserMat.emissive.setHex(hex);
 
+  if (lightBundle.extraSignMat) {
+    lightBundle.extraSignMat.color.setHex(on ? hex : 0x52525b);
+    lightBundle.extraSignMat.opacity = on ? Math.max(0.55, Math.min(1, (l.intensity || 60) / 70)) : 0.28;
+  }
+
   if (lightBundle.isOmni) {
     lightBundle.threeLight.intensity = on ? (l.intensity / 100) * 5.2 : 0;
     lightBundle.diffuserMat.emissiveIntensity = on ? Math.max(0.4, (l.intensity / 100) * 1.6) : 0.02;
@@ -1610,7 +2063,7 @@ export function syncLightRigFromItem(item, lightBundle, showLightCones) {
     lightBundle.threeLight.angle = spreadRad * 0.72;
     lightBundle.threeLight.penumbra = 0.72;
     lightBundle.threeLight.castShadow = !!l.shadows;
-    const mult = item.kind === 'softbox' ? 28 : item.kind === 'led_wand' ? 22 : item.kind === 'uplight' ? 16 : 14;
+    const mult = item.kind === 'softbox' ? 28 : item.kind === 'corner_bar_lamp' ? 26 : item.kind === 'led_wand' ? 22 : item.kind === 'uplight' ? 16 : 14;
     lightBundle.threeLight.intensity = on ? (l.intensity / 100) * mult : 0;
     lightBundle.diffuserMat.emissiveIntensity = on ? Math.max(0.3, (l.intensity / 100) * 1.5) : 0.02;
 

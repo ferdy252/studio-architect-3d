@@ -213,11 +213,13 @@ function cleanItemForExport(item) {
   const out = {};
   const keys = [
     'id', 'name', 'label', 'showLabel', 'isNew', 'category', 'kind',
-    'screenLabel', 'artStyle', 'x', 'y', 'z', 'rotDeg', 'w', 'd', 'h',
+    'screenLabel', 'artStyle', 'signText', 'signSubtext', 'jersey',
+    'slot', 'price', 'shopUrl',
+    'x', 'y', 'z', 'rotDeg', 'w', 'd', 'h',
     'visible', 'mountStyle', 'camPitchDeg', 'tip'
   ];
   for (const k of keys) {
-    if (item[k] !== undefined) out[k] = item[k];
+    if (item[k] !== undefined) out[k] = structuredClone(item[k]);
   }
   if (item.light) {
     out.light = { ...item.light };
@@ -225,9 +227,14 @@ function cleanItemForExport(item) {
   return out;
 }
 
-// Merge live dragged coordinates, rotations, light settings, and newly added items back into a clean room.config.json!
+// Merge live dragged coordinates, rotations, wall paint color, light settings, and catalog items back into a clean room.config.json!
 export function buildExportConfig(config, liveState) {
   const exported = structuredClone(config);
+  if (liveState.wallColorHex) {
+    exported.room = exported.room || {};
+    exported.room.colors = exported.room.colors || {};
+    exported.room.colors.wall = liveState.wallColorHex;
+  }
   const baseById = new Map((exported.items || []).map((it) => [it.id, it]));
   const stageIdx = (exported.stages || []).findIndex((s) => s.id === liveState.stageId);
   if (stageIdx === -1) return exported;

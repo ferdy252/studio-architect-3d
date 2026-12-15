@@ -35,12 +35,12 @@
           <p class="stage-caption" id="stage-caption"></p>
         </div>
 
-        <!-- Top-Right: Before/After, Plan, Copy Config, Add -->
+        <!-- Top-Right: Before/After, Plan, Copy Config, Catalog -->
         <div class="top-right-actions">
           <button type="button" class="pill-white" id="btn-open-mockups">Before &amp; After</button>
           <button type="button" class="pill-glass" id="btn-open-plan">Plan</button>
           <button type="button" class="pill-glass" id="btn-copy-config" title="Copy updated room.config.json to clipboard">Copy Config</button>
-          <button type="button" class="pill-glass" id="btn-add-item">+ Add</button>
+          <button type="button" class="pill-glass" id="btn-add-item">Catalog</button>
         </div>
       </header>
 
@@ -133,6 +133,41 @@
         </label>
       </section>
 
+      <!-- Full Camera Viewfinder Overlay (Exact non-stretched 9:16 or 16:9 Cinema Monitor) -->
+      <div class="fullcam-overlay" id="fullcam-overlay" hidden>
+        <div class="fullcam-frame" id="fullcam-frame">
+          <div class="fullcam-badge-pill">
+            <span class="rec-indicator" aria-hidden="true"></span>
+            <span id="fullcam-badge">9:16 SHORTS · 1× (24mm)</span>
+          </div>
+          <div class="fullcam-thirds" aria-hidden="true"></div>
+          <div class="vf-safe-zones fullcam-safe" id="fullcam-safe-zones" hidden>
+            <div class="sz-top">Title</div>
+            <div class="sz-right">UI</div>
+            <div class="sz-bottom">Captions</div>
+          </div>
+        </div>
+
+        <div class="fullcam-bar" role="group" aria-label="Camera viewfinder controls">
+          <div class="fullcam-seg">
+            <button type="button" class="seg-btn active" data-fullcam-aspect="9:16">9:16 Shorts</button>
+            <button type="button" class="seg-btn" data-fullcam-aspect="16:9">16:9 YouTube</button>
+          </div>
+          <div class="fullcam-divider"></div>
+          <div class="fullcam-lens-strip" id="fullcam-lens-strip">
+            <button type="button" class="lens-dot" data-lens="13">.5</button>
+            <button type="button" class="lens-dot active" data-lens="24">1×</button>
+            <button type="button" class="lens-dot" data-lens="48">2</button>
+          </div>
+          <div class="fullcam-divider"></div>
+          <label class="fullcam-guides-chk">
+            <input type="checkbox" id="chk-fullcam-safe" />
+            <span>Safe guides</span>
+          </label>
+          <button type="button" class="pill-white sm" id="btn-fullcam-exit">Back to 3D</button>
+        </div>
+      </div>
+
       <!-- Calm Bottom Hint (hidden while editing an item) -->
       <div class="bottom-hint" id="bottom-hint">
         Drag to orbit · Double-click floor to focus · Click any light, camera, or furniture to move or edit
@@ -152,6 +187,7 @@
             <button type="button" class="dock-btn" id="btn-rot-left">↺ Turn</button>
             <button type="button" class="dock-btn" id="btn-rot-right">↻ Turn</button>
             <button type="button" class="dock-btn" id="btn-aim-chair">Aim at Chair</button>
+            <a class="dock-btn shop-link" id="btn-shop-item" target="_blank" rel="noopener noreferrer" hidden>Shop ↗</a>
             <button type="button" class="dock-btn danger" id="btn-delete-item" hidden>Remove</button>
             <button type="button" class="pill-white sm" id="btn-deselect">Done</button>
           </div>
@@ -191,6 +227,12 @@
             </div>
             <input type="range" id="insp-tilt" min="-70" max="70" step="1" value="-22" />
           </div>
+        </div>
+
+        <!-- 1-Click Light Color Swatches -->
+        <div class="sel-row sel-color-row" id="sel-color-row" hidden>
+          <span class="size-tag">Light Color:</span>
+          <div class="color-swatches" id="sel-color-swatches"></div>
         </div>
 
         <!-- Furniture Exact Inches -->
@@ -291,24 +333,22 @@
       <div class="dialog-body plan-grid" id="plan-content"></div>
     </dialog>
 
-    <!-- Modal 3: Add Item -->
-    <dialog id="modal-add-prop" class="studio-dialog" closedby="any" aria-labelledby="add-prop-title">
+    <!-- Modal 3: Visual Swappable Room Catalog (Wall Art, Lights, Plants, Shelves, Props & Wall Paint) -->
+    <dialog id="modal-add-prop" class="studio-dialog wide-dialog catalog-dialog" closedby="any" aria-labelledby="add-prop-title">
       <div class="dialog-head">
         <div>
-          <h1 id="add-prop-title">Add Item to Test in 3D</h1>
-          <p class="dialog-sub">Drop a lamp, accent panel, plant, or custom inch-sized box into your room before buying.</p>
+          <h1 id="add-prop-title">Room Catalog · Swap &amp; Try</h1>
+          <p class="dialog-sub">Swap wall art, lights, plants, shelves, props, or wall paint live in 3D. Ask your AI agent to add your favorite teams, vibe, and custom links via <code>room.config.json</code>.</p>
         </div>
         <form method="dialog">
-          <button type="submit" class="pill-glass">Close</button>
+          <button type="submit" class="pill-glass" autofocus>Close</button>
         </form>
       </div>
-      <div class="dialog-body">
-        <div class="add-prop-grid" id="add-prop-grid"></div>
-        <div id="restore-section" hidden>
-          <h2 class="gallery-heading" style="margin-top:18px;">Removed From Room (Click to Bring Back)</h2>
-          <div class="add-prop-grid" id="restore-prop-grid"></div>
-        </div>
+      <div class="catalog-tabbar" id="catalog-tabs" role="tablist" aria-label="Catalog categories"></div>
+      <div class="dialog-body catalog-body">
+        <div class="catalog-grid" id="add-prop-grid"></div>
       </div>
+      <div class="catalog-cart-bar" id="catalog-cart-bar"></div>
     </dialog>
 
     <script type="module" src="/src/main.js"></script>

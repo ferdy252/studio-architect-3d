@@ -58,6 +58,18 @@ Update `room.config.json` with the cleanest `$0` rearrangement first (and minima
 
 ---
 
+## Prompt 4 · Build My Custom Swappable Room Catalog (Interests, Vibe & Real Links)
+
+> Best when your room is modeled and you want your AI agent to interview you (favorite sports teams, channel brand, aesthetic, budget), gather real links & prices, and stock your live **Catalog** so you can swap items in 3D before buying anything.
+
+```text
+Read `AGENTS.md`, `room.schema.json`, and my current `room.config.json`.
+Before adding items, ask me 3 quick questions about my personal style (my favorite sports teams or hobbies for wall art/jerseys, my channel name or motto for a neon sign, and my target budget).
+Once I answer, research real shopping links and prices, then populate `catalog[]` in `room.config.json` with custom swappable items (using `framed_jersey`, `neon_sign`, lamps, plants, shelves, and props with proper `slot` keys) so I can click "Catalog" in the 3D planner to swap everything live in my room and check my live 9:16 & 16:9 camera views!
+```
+
+---
+
 ## Bonus · Sync Manual 3D Tweaks Back to Your Agent
 
 Once the 3D planner is running, drag furniture, rotate lights, or toggle switches until the live camera preview looks right—then click **`Copy Config`** (top-right bar) or **`Download JSON`** (inside the **Plan** modal) and paste it back to your agent with:
